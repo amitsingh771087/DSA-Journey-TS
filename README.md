@@ -9,14 +9,14 @@ Welcome to my Data Structures & Algorithms journey repository.
 
 | Metric | Value |
 |---|---|
-| Problems Solved | 1 |
+| Problems Solved | 2 |
 
 ---
 
 # 📈 Progress Bar
 
 ```
-░░░░░░░░░░ 1%
+░░░░░░░░░░ 2%
 ```
 
 ---
@@ -25,7 +25,7 @@ Welcome to my Data Structures & Algorithms journey repository.
 
 | Topic | Solved |
 |---|---|
-| patterns | 1 |
+| patterns | 2 |
 
 
 ---

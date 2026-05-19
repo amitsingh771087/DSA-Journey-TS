@@ -6,7 +6,8 @@
   "scripts": {
     "run": "ts-node",
     "dev": "ts-node",
-    "update": "ts-node scripts/update-readme.ts"
+    "update": "ts-node scripts/update-readme.ts",
+    "generate": "ts-node scripts/generate-problem.ts"
   },
   "keywords": [],
   "author": "",
