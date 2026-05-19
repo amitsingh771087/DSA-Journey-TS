@@ -3,21 +3,20 @@ import path from "path";
 
 const SRC_PATH = path.join(process.cwd(), "src");
 const README_PATH = path.join(process.cwd(), "README.md");
-const PROGRESS_PATH = path.join(process.cwd(), "progress.json");
 
 function countProblems() {
-  const topics = fs.readdirSync(SRC_PATH);
+  const topics: string[] = fs.readdirSync(SRC_PATH);
 
   let totalSolved = 0;
   const topicStats: Record<string, number> = {};
 
-  topics.forEach((topic) => {
+  topics.forEach((topic: string) => {
     const topicPath = path.join(SRC_PATH, topic);
 
     if (fs.statSync(topicPath).isDirectory()) {
       const problems = fs
         .readdirSync(topicPath)
-        .filter((file) =>
+        .filter((file: string) =>
           fs.statSync(path.join(topicPath, file)).isDirectory(),
         );
 
@@ -32,16 +31,14 @@ function countProblems() {
   };
 }
 
-function updateProgress(
-  totalSolved: number,
-  topicStats: Record<string, number>,
-) {
-  const progress = JSON.parse(fs.readFileSync(PROGRESS_PATH, "utf-8"));
+function generateProgressBar(total: number): string {
+  const maxProblems = 100;
+  const percentage = Math.min(Math.floor((total / maxProblems) * 100), 100);
 
-  progress.totalSolved = totalSolved;
-  progress.topics = topicStats;
+  const filled = Math.floor(percentage / 10);
+  const empty = 10 - filled;
 
-  fs.writeFileSync(PROGRESS_PATH, JSON.stringify(progress, null, 2));
+  return `█`.repeat(filled) + `░`.repeat(empty) + ` ${percentage}%`;
 }
 
 function generateReadme(
@@ -54,14 +51,28 @@ function generateReadme(
     topicsTable += `| ${topic} | ${topicStats[topic]} |\n`;
   }
 
+  const progressBar = generateProgressBar(totalSolved);
+
   const content = `
 # 🚀 DSA Journey in TypeScript
 
-## 📊 Analytics
+Welcome to my Data Structures & Algorithms journey repository.
+
+---
+
+# 📊 Analytics
 
 | Metric | Value |
 |---|---|
 | Problems Solved | ${totalSolved} |
+
+---
+
+# 📈 Progress Bar
+
+\`\`\`
+${progressBar}
+\`\`\`
 
 ---
 
@@ -76,6 +87,10 @@ ${topicsTable}
 # 🎯 Goal
 
 Solve DSA consistently and improve problem solving skills.
+
+---
+
+Made with ❤️ by Amit Singh
 `;
 
   fs.writeFileSync(README_PATH, content);
@@ -83,8 +98,6 @@ Solve DSA consistently and improve problem solving skills.
 
 const { totalSolved, topicStats } = countProblems();
 
-updateProgress(totalSolved, topicStats);
-
 generateReadme(totalSolved, topicStats);
 
-console.log("✅ README and progress updated");
+console.log("✅ README updated successfully");

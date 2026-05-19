@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "run": "ts-node",
-  "dev": "ts-node",
-  "update": "ts-node scripts/update-readme.ts"
-},
+    "run": "ts-node",
+    "dev": "ts-node",
+    "update": "ts-node scripts/update-readme.ts"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
