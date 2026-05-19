@@ -1,0 +1,23 @@
+{
+  "name": "dsa-journey-ts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "run": "ts-node",
+  "dev": "ts-node",
+  "update": "ts-node scripts/update-readme.ts"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^25.9.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "fs-extra": "^11.3.5"
+  }
+}
